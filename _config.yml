@@ -1,8 +1,5 @@
-title: Suicide-linux
-description: simple list of deadly linux commands
-google_analytics: 
-show_downloads: false
-theme: jekyll-theme-slate
+title: Suicide Linux
+description: Simple list of deadly Linux commands
 
 plugins:
   - jekyll-mentions

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="icon" href="{{ '/linux-small.png' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <span class="prompt">root@production:~#<span class="cursor"></span></span>
+      <a href="{{ site.github.repository_url }}">View on GitHub</a>
+    </div>
+  </header>
+  <main class="wrap">
+    {%- comment -%} kramdown does not know GitHub alerts, so turn their markers into titles {%- endcomment %}
+    {{ content
+      | replace: '<p>[!WARNING]', '<p><strong class="callout-title callout-warning">Warning</strong>'
+      | replace: '<p>[!NOTE]', '<p><strong class="callout-title callout-note">Note</strong>' }}
+  </main>
+</body>
+</html>
