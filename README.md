@@ -38,7 +38,7 @@ DO NOT use these commands on a real system if you have no idea what you are doin
 | 08 | [No More Busy](#08-no-more-busy) | `▰▰▰▱▱` | BusyBox and its dependants | Reinstall the package |
 | 09 | [Kernel, Don't Panic](#09-kernel-dont-panic) | `▰▰▱▱▱` | The running system | Reboot |
 | 10 | [Kill them all!](#10-kill-them-all) | `▰▰▱▱▱` | Running processes | Reboot, then apologise |
-| 11 | [Closed Doors](#11-closed-doors) | `▰▰▰▱▱` | Every non-root user | `chmod 755 /`, if you still can |
+| 11 | [Closed Doors](#11-closed-doors) | `▰▰▰▱▱` | Every non-root user | Start back from Go |
 
 ## Incident files
 
