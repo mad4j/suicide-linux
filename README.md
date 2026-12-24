@@ -77,6 +77,12 @@ The simplest way to freeze your system.
 
 Remove any running process, including system processes.
 
+#### :one::one: Closed Doors
+
+`sudo chmod 000 /`
+
+Removes every permission from the root directory. Root keeps working (it bypasses permission checks), but every other user can no longer traverse `/`, so no program, library or file can be reached: services running as unprivileged users (web servers, databases, `sshd` privilege separation, ...) fail, new non-root logins break and `sudo` itself stops working for normal users. No data is lost and the damage is reversible with `chmod 755 /`, but you need a still-open root shell or a recovery/live system to do it.
+
 
 ## :pencil: Lessons Learned
 * execute commands with root privileges only if it is strictly necessary
