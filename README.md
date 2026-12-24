@@ -30,7 +30,7 @@ DO NOT use these commands on a real system if you have no idea what you are doin
 |----|----------|----------|--------------|---------------|
 | 01 | [Wipeout!](#01-wipeout) | `▰▰▰▰▰` | Every file | Backups. You have them, right? |
 | 02 | [Fork Bomb](#02-fork-bomb) | `▰▰▱▱▱` | CPU and process table | The power button |
-| 03 | [Tabula rasa](#03-tabula-rasa) | `▰▰▰▰▱` | A whole partition | Backups, then prayer |
+| 03 | [Tabula rasa](#03-tabula-rasa) | `▰▰▰▰▱` | A whole partition | Backup first, pray later |
 | 04 | [Right Time, but Wrong Place](#04-right-time-but-wrong-place) | `▰▰▰▰▱` | The start of your disk | A rescue USB and patience |
 | 05 | [Collecting Junk is a Dirty Job](#05-collecting-junk-is-a-dirty-job) | `▰▰▰▰▰` | The entire disk | A new hobby |
 | 06 | [Have to start again](#06-have-to-start-again) | `▰▰▰▱▱` | Your personal data | Fond memories |
