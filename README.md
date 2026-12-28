@@ -38,7 +38,7 @@ DO NOT use these commands on a real system if you have no idea what you are doin
 | 08 | [No More Busy](#08-no-more-busy) | `▰▰▰▱▱` | BusyBox and its dependants | Reinstall the package |
 | 09 | [Kernel, Don't Panic](#09-kernel-dont-panic) | `▰▰▱▱▱` | The running system | Reboot |
 | 10 | [Kill them all!](#10-kill-them-all) | `▰▰▱▱▱` | Running processes | Reboot, then apologise |
-| 11 | [Closed Doors](#11-closed-doors) | `▰▰▰▱▱` | Every non-root user | Start back from Go |
+| 11 | [Closed Doors](#11-closed-doors) | `▰▰▰▰▱` | Every permission on every mounted filesystem | Start back from Go |
 
 ## Incident files
 
@@ -133,10 +133,16 @@ Kills every running process, including system processes.
 ### 11. Closed Doors
 
 ```console
-$ sudo chmod 000 /
+$ sudo chmod -R 000 /
 ```
 
-Removes every permission from the root directory. Root keeps working (it bypasses permission checks), but every other user can no longer traverse `/`, so no program, library or file can be reached: services running as unprivileged users (web servers, databases, `sshd` privilege separation, ...) fail, new non-root logins break and `sudo` itself stops working for normal users. No data is lost and the damage is reversible with `chmod 755 /`, but you need a still-open root shell or a recovery/live system to do it.
+Removes the permissions from every file and directory, crossing into other mounted filesystems (extra disks, USB drives, ...). GNU `chmod` does not protect `/` by default.
+
+Root can still read and write, but cannot execute a file that has no execute bit. Even your open root shell is left with builtins only: `ls`, `chmod` and the dynamic loader all answer `Permission denied`. No new program, login or service can start, and the system will not boot again.
+
+File contents survive, but the original permissions are gone, including the setuid bits of `sudo`, `su` and `passwd`: a blanket `chmod -R 755` from a live system will not bring them back. Reinstall, or restore from a backup that preserves permissions.
+
+Without `-R` only the root directory is affected: every non-root user is locked out, but `chmod 755 /` from an open root shell or a live system fixes it.
 
 ## Post-mortem: lessons learned
 
